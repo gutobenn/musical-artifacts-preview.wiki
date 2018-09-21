@@ -38,7 +38,7 @@ server {
 server {
         server_name preview-api.musical-artifacts.com;
 
-        location /static/processed_files {
+        location /processed_files {
                 #autoindex on;
                 alias /home/ubuntu/musical-artifacts-preview/server/processed_files;
         }
