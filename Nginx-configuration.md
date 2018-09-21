@@ -1,4 +1,7 @@
-# /etc/nginx/sites-available/preview.musical-artifacts.com
+
+
+/etc/nginx/sites-available/preview.musical-artifacts.com:
+```
 server {
         server_name preview.musical-artifacts.com;
 
@@ -27,9 +30,11 @@ server {
         server_name preview.musical-artifacts.com;
         return 404; # managed by Certbot
 }
+```
 
 
-# /etc/nginx/sites-available/preview-api.musical-artifacts.com 
+/etc/nginx/sites-available/preview-api.musical-artifacts.com:
+```
 server {
         server_name preview-api.musical-artifacts.com;
 
@@ -69,3 +74,4 @@ server {
 
         return 404; # managed by Certbot
 }
+```
