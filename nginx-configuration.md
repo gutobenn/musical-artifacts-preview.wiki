@@ -1,5 +1,30 @@
+# Install nginx and SSL certificate
 
+```
+sudo add-apt-repository ppa:certbot/certbot
+sudo apt update
+sudo apt install nginx software-properties-common python-certbot-nginx
+sudo cp /etc/nginx/sites-available/default /etc/nginx/sites-available/preview.musical-artifacts.com
+sudo cp /etc/nginx/sites-available/default /etc/nginx/sites-available/preview-api.musical-artifacts.com
+```
 
+Generate SSLs certificates: 
+`sudo certbot --nginx`
+
+Edit these two files you've just created, adjusting to your setup. An example of configuration is available in the end of this page.
+
+```
+sudo ln -s /etc/nginx/sites-available/preview.musical-artifacts.com /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/preview-api.musical-artifacts.com /etc/nginx/sites-enabled/
+```
+
+Check if your configuration is OK: 
+`sudo nginx -t`
+
+Restart nginx:
+`sudo systemctl restart nginx`
+
+### Example
 /etc/nginx/sites-available/preview.musical-artifacts.com:
 ```
 server {
